@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Kathlal Public School</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; color: #1e293b; background: #f4f7fb; }
+        header { background: #0b3b70; color: #fff; padding: 16px 5%; }
+        header a { color: #a7f3d0; text-decoration: none; font-size: 0.9rem; }
+        main { max-width: 850px; margin: 30px auto; background: #fff; padding: 28px; border-radius: 10px; }
+        h1, h2 { color: #0b3b70; }
+        input, select, button { width: 100%; padding: 10px; margin: 6px 0 14px; box-sizing: border-box; }
+        button { background: #15803d; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html">← Back to Home</a>
+        <h1>Kathlal Public School — Contact</h1>
+    </header>
+    <main>
+        <p><strong>Trust:</strong> Unique Education and Charitable Trust</p>
+        <p><strong>Address:</strong> Near Over Bridge, Malekpura Road, Opposite Royal Park, Kathlal, Dist. Kheda, Gujarat</p>
+        <p><strong>Call / WhatsApp:</strong> <a href="tel:+919313491346">+91 93134 91346</a></p>
+        <h2>Quick Inquiry via WhatsApp</h2>
+        <form onsubmit="goWa(event)">
+            <label>Student Name</label>
+            <input type="text" id="sname" required>
+            <label>Standard</label>
+            <select id="sstd">
+                <option>Balvatika (Jr. KG)</option>
+                <option>Balvatika (Sr. KG)</option>
+                <option>Std. 1</option><option>Std. 2</option><option>Std. 3</option>
+                <option>Std. 4</option><option>Std. 5</option><option>Std. 6</option>
+                <option>Std. 7</option><option>Std. 8</option><option>Std. 9</option>
+            </select>
+            <label>Mobile Number</label>
+            <input type="tel" id="sphone" required>
+            <button type="submit">Send on WhatsApp</button>
+        </form>
+    </main>
+    <script>
+        function goWa(e) {
+            e.preventDefault();
+            var n = document.getElementById('sname').value;
+            var s = document.getElementById('sstd').value;
+            var p = document.getElementById('sphone').value;
+            var msg = "Inquiry - Kathlal Public School%0AName: " + encodeURIComponent(n) + "%0AStd: " + encodeURIComponent(s) + "%0APhone: " + encodeURIComponent(p);
+            window.open("https://wa.me/919313491346?text=" + msg, "_blank");
+        }
+    </script>
+</body>
+</html>
